@@ -30,7 +30,7 @@ def filter_users_by_email_or_phone(email_phone):
     together avoiding SQL joins and deduplicate.
     """
     User = get_user_model()
-    users = User.objects.filter(Q(email__iexact=email_phone)|Q(phone__iexact=email_phone))
+    users = User.objects.filter(Q(email__exact=email_phone)|Q(phone__exact=email_phone))
     # users += list(User.objects.filter(**q_dict))
     return list(set(users))
 
